@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://flitrx.github.io/lobdrmx/sitemap.xml
+Sitemap: https://flitrx.github.io/duramax-command/sitemap.xml

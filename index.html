@@ -1,40 +1,267 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Duramax Command — Free LMM Duramax OBD2 Scanner for Android</title>
-    <link rel="canonical" href="https://flitrx.github.io/lobdrmx/" />
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duramax Command — Web Demo of the Free LMM Duramax OBD2 Scanner</title>
+<meta name="description" content="Try the Duramax Command v1.0.4 interface in your browser with simulated LMM Duramax and Allison 1000 data. Download the free Android APK for real ELM327 Bluetooth/Wi-Fi scanning.">
+<link rel="canonical" href="https://flitrx.github.io/duramax-command/">
+<meta property="og:title" content="Duramax Command — Web Demo">
+<meta property="og:description" content="Interactive browser preview of the free Android LMM Duramax scanner. Simulated data only; download the APK for real ELM327 connection.">
+<meta property="og:image" content="https://flitrx.github.io/duramax-command/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2305090d'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial' font-size='38' font-weight='700' fill='%2310d8eb'%3ED%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Duramax Command",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Android 8.0+",
-  "softwareVersion": "1.0.0",
-  "description": "Free OBD2 scanner for 2006–2010 GM 6.6L LMM Duramax diesel trucks: live engine and Allison transmission data, DPF soot, boost, rail pressure, read and clear DTCs over Bluetooth or WiFi ELM327.",
-  "offers": { "@type": "Offer", "price": 0, "priceCurrency": "USD" },
-  "downloadUrl": "https://github.com/flitrx/lobdrmx/raw/main/android/releases/duramax-command-v1.0.0-debug.apk",
-  "featureList": "Live engine and Allison transmission data (18 PIDs); DPF soot and boost monitoring; read and clear DTCs (Modes 03/04); ELM327 over Bluetooth and WiFi",
-  "fileSize": "22.81 MB",
-  "fileFormat": "application/vnd.android.package-archive"
-}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Duramax Command","applicationCategory":"UtilitiesApplication","operatingSystem":"Android","softwareVersion":"1.0.4","description":"Free OBD2 scanner for GM 6.6L Duramax diesel trucks with live engine and Allison transmission data, DTC read/clear, and ELM327 Bluetooth/Wi-Fi support.","offers":{"@type":"Offer","price":0,"priceCurrency":"USD"},"downloadUrl":"https://github.com/flitrx/duramax-command/releases/tag/v1.0.4","codeRepository":"https://github.com/flitrx/duramax-command"}
 </script>
-    <meta name="description" content="Free Android OBD2 scanner for 2006–2010 GM 6.6L LMM Duramax diesel trucks: live engine and Allison transmission data, DPF soot, boost, rail pressure, read and clear DTCs over Bluetooth or WiFi ELM327. Free APK download.">
-    <link rel="icon" href="/lobdrmx/favicon.svg">
-    <meta property="og:title" content="Duramax Command — Free LMM Duramax OBD2 Scanner for Android">
-    <meta property="og:description" content="Free Android OBD2 scanner for 2006–2010 GM 6.6L LMM Duramax diesel trucks: live engine and Allison transmission data, DPF soot, boost, rail pressure, read and clear DTCs over Bluetooth or WiFi ELM327. Free APK download.">
-    <meta property="og:image" content="https://flitrx.github.io/lobdrmx/og-image.png">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://flitrx.github.io/lobdrmx/og-image.png">
-    <script type="module" crossorigin src="/lobdrmx/assets/index-B4zOFKZP.js"></script>
-    <link rel="stylesheet" crossorigin href="/lobdrmx/assets/index-BzF7HVv1.css">
-  </head>
-  <body>
-    
-    <div id="root"></div>
-    
-  </body>
+<style>
+:root{--bg:#05090d;--sidebar:#080e14;--panel:#0b1219;--panel2:#0e1821;--line:#1a2a36;--line2:#263b49;--text:#eff7fa;--muted:#78909d;--dim:#4c626e;--cyan:#10d8eb;--cyan2:#0d9cad;--amber:#f3a72e;--green:#57d59b;--red:#fb6d67;--track:#182630}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(900px 500px at 70% -10%,rgba(16,216,235,.10),transparent 60%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+a{color:var(--cyan)}button{font:inherit;cursor:pointer}.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+aside{background:rgba(8,14,20,.96);border-right:1px solid var(--line);padding:20px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:16px}
+.brand{display:flex;gap:11px;align-items:center;padding:2px 6px}.mark{width:40px;height:40px;border:1px solid var(--cyan2);border-radius:6px;background:var(--panel2);display:grid;place-items:center;color:var(--cyan);font-family:"Arial Narrow",Arial,sans-serif;font-size:27px;font-weight:800}
+.brand b{display:block;font-family:"Arial Narrow",Arial,sans-serif;font-size:21px;letter-spacing:1.4px;line-height:1}.brand span{color:var(--cyan);font-size:9px;font-weight:700;letter-spacing:2.8px}
+.vehicle,.statuscard{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:12px}.vehicle b{font-size:13px}.vehicle div,.statuscard div{color:var(--muted);font-size:11px;line-height:1.5}
+.eyebrow{color:var(--cyan2);font-size:10px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}.navlabel{color:var(--dim);font-size:9px;font-weight:800;letter-spacing:1.8px;padding:4px 10px}
+nav{display:grid;gap:4px}nav button,.adapterbtn{width:100%;text-align:left;background:transparent;border:0;border-radius:7px;color:var(--muted);padding:11px 12px;font-weight:650;display:flex;justify-content:space-between;align-items:center}
+nav button.active,.adapterbtn.active{background:rgba(16,216,235,.09);color:var(--cyan)}nav button:hover,.adapterbtn:hover{background:rgba(16,216,235,.06);color:var(--text)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block}.dot.red{background:var(--red)}.dot.amber{background:var(--amber)}
+.spacer{flex:1}.statuscard .row{display:flex;gap:8px;align-items:center}.statuscard strong{font-size:10px;letter-spacing:1.2px}.sidefoot{display:flex;justify-content:space-between;color:var(--dim);font-size:9px;font-weight:800;letter-spacing:1px;padding:0 4px}
+main{min-width:0;padding:22px clamp(14px,3vw,34px) 96px}.hero{max-width:1180px;margin:0 auto 16px;display:flex;justify-content:space-between;gap:18px;align-items:flex-end;flex-wrap:wrap}
+.hero h1{font-family:"Arial Narrow",Arial,sans-serif;font-size:clamp(38px,6vw,68px);line-height:.92;margin:6px 0 8px;letter-spacing:.5px}.hero p{color:var(--muted);max-width:720px;line-height:1.55;margin:0}
+.badge{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(243,167,46,.45);background:rgba(243,167,46,.09);color:var(--amber);border-radius:999px;padding:6px 10px;font-size:11px;font-weight:800;letter-spacing:1px}
+.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid var(--line2);background:var(--panel2);color:var(--text);border-radius:8px;padding:11px 14px;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;gap:7px}
+.btn.primary{background:var(--cyan);border-color:var(--cyan);color:#001014}.btn.warn{color:var(--amber);border-color:rgba(243,167,46,.5)}.btn.danger{background:var(--red);border-color:var(--red);color:#1b0505}.btn:disabled{opacity:.45;cursor:not-allowed}
+.shell{max-width:1180px;margin:0 auto}.panel{background:linear-gradient(180deg,rgba(14,24,33,.92),rgba(11,18,25,.96));border:1px solid var(--line);border-radius:13px;padding:18px;margin-bottom:13px;box-shadow:0 18px 50px rgba(0,0,0,.22)}
+.panel h2{font-family:"Arial Narrow",Arial,sans-serif;font-size:28px;margin:3px 0 4px;letter-spacing:.4px}.panel h3{margin:0 0 8px}.muted{color:var(--muted)}.small{font-size:12px}.grid{display:grid;gap:13px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+.strip{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}.strip h2{font-size:22px}.recbar{margin-top:12px;border:1px solid rgba(251,109,103,.35);background:rgba(251,109,103,.07);color:var(--red);border-radius:8px;padding:9px 11px;font-weight:750;font-size:12px;display:none;justify-content:space-between}
+.gauges{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:center}.gauge{text-align:center}.gauge svg{width:min(280px,72vw);height:auto}.gauge .val{font-family:"Arial Narrow",Arial,sans-serif;font-size:58px;font-weight:800;line-height:.9;margin-top:-92px}.gauge .unit{color:var(--muted);font-size:11px;font-weight:800;letter-spacing:1.6px;margin-bottom:58px}
+.gearbox{text-align:center;min-width:128px}.gear{font-family:"Arial Narrow",Arial,sans-serif;font-size:76px;font-weight:800;line-height:.9;color:var(--cyan)}.pill{display:inline-flex;border:1px solid rgba(87,213,155,.35);background:rgba(87,213,155,.08);color:var(--green);padding:6px 9px;border-radius:999px;font-size:11px;font-weight:800}.pill.warn{border-color:rgba(243,167,46,.45);background:rgba(243,167,46,.09);color:var(--amber)}.pill.bad{border-color:rgba(251,109,103,.45);background:rgba(251,109,103,.09);color:var(--red)}
+.loadbar{height:8px;background:var(--track);border-radius:99px;overflow:hidden;margin-top:8px}.loadbar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan2),var(--cyan));width:38%;transition:width .5s}
+.metric{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:15px;min-height:118px}.metric .label{color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:8px}.metric .value{font-family:"Arial Narrow",Arial,sans-serif;font-size:42px;font-weight:800;line-height:1;margin:12px 0 4px}.metric .unit{font-size:15px;color:var(--muted);font-family:Inter,system-ui,sans-serif}.metric .range{color:var(--dim);font-size:11px}.metric.warning{border-color:rgba(243,167,46,.55)}.metric.warning .value{color:var(--amber)}
+.bar{height:6px;background:var(--track);border-radius:99px;overflow:hidden;margin-top:11px}.bar i{display:block;height:100%;background:var(--cyan);transition:width .5s}.warning .bar i{background:var(--amber)}
+.chart{width:100%;height:180px;display:block}.legend{display:flex;gap:16px;color:var(--muted);font-size:12px}.legend i{width:18px;height:3px;display:inline-block;vertical-align:middle;margin-right:6px}
+.gearstrip{display:flex;gap:7px;flex-wrap:wrap}.gearstrip span{width:42px;height:42px;border:1px solid var(--line);border-radius:8px;display:grid;place-items:center;color:var(--muted);font-weight:800;background:var(--panel)}.gearstrip span.on{background:rgba(16,216,235,.12);border-color:var(--cyan2);color:var(--cyan)}
+.shaft{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:14px;align-items:center;text-align:center}.shaft .num{font-family:"Arial Narrow",Arial,sans-serif;font-size:48px;font-weight:800}.track{height:8px;background:linear-gradient(90deg,var(--cyan2),var(--cyan),var(--cyan2));border-radius:99px;position:relative}.track:after{content:"";position:absolute;inset:-7px 42%;border:2px solid var(--line2);border-radius:50%;background:var(--panel)}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.kv div{border-top:1px solid var(--line);padding-top:10px}.kv span{display:block;color:var(--muted);font-size:11px}.kv b{font-size:18px}
+.readiness{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.ready{border:1px solid var(--line);border-radius:9px;padding:12px;display:flex;justify-content:space-between;gap:10px}.ready b{font-size:13px}.ready span{color:var(--green);font-size:11px;font-weight:800}
+.dtc{border:1px solid rgba(251,109,103,.35);background:rgba(251,109,103,.06);border-radius:10px;padding:14px;display:flex;justify-content:space-between;gap:14px;align-items:center;margin-top:10px}.dtc code{font-size:22px;color:var(--red);font-weight:900}.dtc p{margin:3px 0 0;color:var(--muted)}
+.empty{border:1px dashed var(--line2);border-radius:10px;padding:22px;text-align:center;color:var(--muted)}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:14px 0}.search{flex:1;min-width:220px;background:var(--panel);border:1px solid var(--line2);color:var(--text);border-radius:8px;padding:12px 13px}.chip{border:1px solid var(--line2);background:var(--panel);color:var(--muted);border-radius:999px;padding:9px 12px;font-weight:800}.chip.active{color:var(--cyan);border-color:var(--cyan2);background:rgba(16,216,235,.09)}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--dim);font-size:10px;letter-spacing:1.3px;text-transform:uppercase}td.valuecell{font-weight:800;white-space:nowrap}.module{color:var(--cyan);font-weight:800;font-size:11px}
+.session{border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;justify-content:space-between;gap:14px;align-items:center;margin-top:10px;background:var(--panel)}
+.notice{border:1px solid rgba(243,167,46,.4);background:rgba(243,167,46,.07);border-radius:10px;padding:14px;color:#f6cf8d;line-height:1.55}
+footer{max-width:1180px;margin:22px auto 0;color:var(--dim);font-size:12px;line-height:1.6}.hidden{display:none!important}
+@media(max-width:900px){.app{grid-template-columns:1fr}aside{position:fixed;z-index:20;left:0;right:0;bottom:0;top:auto;height:auto;padding:8px;border-right:0;border-top:1px solid var(--line)}aside .brand,aside .vehicle,aside .statuscard,aside .navlabel,aside .spacer,aside .sidefoot{display:none}nav{grid-template-columns:repeat(5,1fr)}nav button{justify-content:center;padding:10px 4px;font-size:12px}.adapterbtn{display:none}main{padding-top:18px}.g4,.g5{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr}.gauges{grid-template-columns:1fr}.gearbox{order:-1}.readiness{grid-template-columns:1fr}.kv{grid-template-columns:1fr}.shaft{grid-template-columns:1fr}.track{display:none}table th:nth-child(2),table td:nth-child(2){display:none}}
+@media(max-width:560px){.g2,.g4,.g5{grid-template-columns:1fr}.hero h1{font-size:44px}.gauge .val{font-size:50px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="brand"><div class="mark">D</div><div><b>DURAMAX</b><span>COMMAND</span></div></div>
+  <div class="vehicle"><div class="eyebrow">LMM · Allison 6-Spd</div><b>2008 Chevrolet Silverado 2500HD</b><div>Demo vehicle profile</div></div>
+  <div class="navlabel">MONITOR</div>
+  <nav id="nav">
+    <button data-tab="dash" class="active">Dash</button>
+    <button data-tab="trans">Trans</button>
+    <button data-tab="diag">Diag <span class="dot" id="diagDot"></span></button>
+    <button data-tab="data">All data</button>
+    <button data-tab="sessions">Sessions <span class="dot red hidden" id="recDot"></span></button>
+  </nav>
+  <div class="spacer"></div>
+  <button class="adapterbtn" data-tab="adapter">Adapter setup</button>
+  <div class="statuscard"><div class="row"><span class="dot amber"></span><div><strong>CONNECTED · DEMO</strong><div>DEMO STREAM · simulated values</div></div></div></div>
+  <div class="sidefoot"><span>LMM PROFILE</span><span>v1.0.4 DEMO</span></div>
+</aside>
+<main>
+  <header class="hero">
+    <div>
+      <span class="badge">● WEB DEMO — SIMULATED DATA</span>
+      <h1>Duramax Command</h1>
+      <p>Browser preview of the current Android app interface for GM 6.6L Duramax trucks. Explore the dashboard, Allison transmission, diagnostics, live PID list, and session tools with a simulated demo stream. The web demo does not connect to a truck or ELM327 adapter.</p>
+    </div>
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/flitrx/duramax-command/releases/tag/v1.0.4">Download Android APK v1.0.4</a>
+      <a class="btn" href="https://github.com/flitrx/duramax-command">Source on GitHub</a>
+    </div>
+  </header>
+  <div class="shell">
+    <section id="tab-dash">
+      <div class="panel strip">
+        <div><div class="eyebrow">LMM · Allison 6-Spd</div><h2>2008 Chevrolet Silverado 2500HD</h2><div class="muted small">Demo stream · 4.0 Hz simulated sample rate</div></div>
+        <div class="actions"><button class="btn warn" id="freezeBtn">Freeze frame</button><button class="btn primary" id="recordBtn">● REC</button></div>
+        <div class="recbar" id="recBar"><span id="recText">RECORDING DEMO TELEMETRY</span><span id="freezeCount">0 freeze frame(s)</span></div>
+      </div>
+      <div class="panel gauges">
+        <div class="gauge"><svg viewBox="0 0 220 150" aria-label="Vehicle speed gauge"><path d="M25 130 A90 90 0 0 1 195 130" fill="none" stroke="#1c2b35" stroke-width="14" stroke-linecap="round"/><path id="speedArc" d="M25 130 A90 90 0 0 1 195 130" fill="none" stroke="#10d8eb" stroke-width="14" stroke-linecap="round" stroke-dasharray="283" stroke-dashoffset="170"/></svg><div class="val" id="speedVal">47</div><div class="unit">MPH · VEHICLE SPEED</div></div>
+        <div class="gearbox"><div class="eyebrow">Actual gear</div><div class="gear" id="gearVal">6</div><span class="pill" id="tccPill">TCC locked</span><div class="muted small" style="margin-top:14px">Engine load <b id="loadVal" style="color:var(--text)">38%</b></div><div class="loadbar"><i id="loadBar"></i></div></div>
+        <div class="gauge"><svg viewBox="0 0 220 150" aria-label="Engine RPM gauge"><path d="M25 130 A90 90 0 0 1 195 130" fill="none" stroke="#1c2b35" stroke-width="14" stroke-linecap="round"/><path id="rpmArc" d="M25 130 A90 90 0 0 1 195 130" fill="none" stroke="#f3a72e" stroke-width="14" stroke-linecap="round" stroke-dasharray="283" stroke-dashoffset="150"/></svg><div class="val" id="rpmVal">1,842</div><div class="unit">RPM · ENGINE SPEED</div></div>
+      </div>
+      <div class="grid g4" id="dashMetrics"></div>
+      <div class="panel">
+        <div class="strip"><div><div class="eyebrow">60-second trend</div><h2>Coolant &amp; transmission temperature</h2></div><div class="legend"><span><i style="background:var(--cyan)"></i>Coolant</span><span><i style="background:var(--amber)"></i>Trans fluid</span></div></div>
+        <svg class="chart" id="tempChart" viewBox="0 0 900 180" preserveAspectRatio="none" aria-label="Temperature trend chart"></svg>
+      </div>
+      <div class="grid g3">
+        <div class="metric"><div class="label"><span>Powertrain health</span><span class="pill" id="healthPill">Healthy</span></div><div class="value" id="healthVal">98<span class="unit"> / 100</span></div><div class="range" id="healthNote">No active demo faults</div></div>
+        <div class="metric" id="sootCard"><div class="label"><span>DPF soot load</span><span>01 2F</span></div><div class="value"><span id="sootVal">34</span><span class="unit"> %</span></div><div class="bar"><i id="sootBar"></i></div></div>
+        <div class="metric"><div class="label"><span>T-Case · Range / Speed</span><span>22 62 / 22 60</span></div><div class="value" style="font-size:34px"><span id="tcaseVal">2HI</span><span class="unit"> · </span><span id="tcaseSpeed">1,100</span><span class="unit"> rpm</span></div><div class="range">Transfer case speed sensor</div></div>
+      </div>
+    </section>
+
+    <section id="tab-trans" class="hidden">
+      <div class="panel strip"><div><div class="eyebrow">Allison 1000 · TCM 7E2</div><h2>Transmission</h2><div class="muted">6-speed automatic · simulated TCM data</div></div><div class="gearstrip" id="gearStrip"><span>P</span><span>R</span><span>N</span><span>D</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div></div>
+      <div class="grid g5" id="transMetrics"></div>
+      <div class="panel">
+        <div class="strip"><div><div class="eyebrow">Rotational speed &amp; TCC lockup</div><h2>Driveline &amp; Torque Converter</h2></div><span class="pill" id="transTccPill">TCC locked</span></div>
+        <div class="shaft"><div><div class="eyebrow">Input shaft</div><div class="num" id="inputShaft">1,806</div><div class="muted">rpm</div></div><div class="track"></div><div><div class="eyebrow">Output shaft</div><div class="num" id="outputShaft">1,101</div><div class="muted">rpm</div></div></div>
+        <div class="kv"><div><span>TCC slip</span><b id="kvSlip">14 RPM</b></div><div><span>TCC lockup duty</span><b id="kvDuty">92%</b></div><div><span>PCS duty</span><b id="kvPcs">42%</b></div></div>
+      </div>
+      <div class="panel"><div class="eyebrow">Gear command · 6-Speed Allison 1000</div><h2>Shift state</h2><div class="kv"><div><span>Requested gear</span><b id="reqGear">6th</b></div><div><span>Actual gear</span><b id="actGear">6th</b></div><div><span>Range</span><b>D</b></div></div></div>
+      <div class="panel"><div class="eyebrow">Transfer case · TCCM</div><h2>4WD driveline</h2><div class="kv"><div><span>Range</span><b id="tcRange">2HI</b></div><div><span>Speed sensor</span><b id="tcSpeed">1,100 rpm</b></div><div><span>Front propshaft</span><b id="tcFront">0 rpm</b></div></div></div>
+    </section>
+
+    <section id="tab-diag" class="hidden">
+      <div class="panel strip"><div><div class="eyebrow">ECM 7E0 · TCM 7E2 · T-Case</div><h2>Diagnostics</h2><div class="muted">Mode 03 DTC scan, readiness monitors, and Mode 04 clear — simulated in this web demo.</div></div><div class="actions"><button class="btn warn" id="faultBtn">Simulate demo fault</button><button class="btn" id="scanBtn">Scan DTCs</button><button class="btn danger" id="clearBtn" disabled>Clear DTCs</button></div></div>
+      <div class="panel"><div class="eyebrow">Mode 01 PID 01</div><h2>I/M readiness monitors</h2><div class="readiness" id="readiness"></div></div>
+      <div class="panel"><div class="strip"><div><div class="eyebrow">Stored trouble codes</div><h2 id="dtcTitle">No DTCs found</h2></div><span class="pill" id="dtcPill">Scan complete</span></div><div id="dtcList"><div class="empty">Demo scan complete. Simulate a fault to preview ECM, TCM, and transfer-case codes.</div></div></div>
+      <div class="notice"><b>AI diagnostics:</b> the Android app includes an AI diagnostic sheet for DTCs and live PIDs, but it needs Firebase configuration before it can answer. This web demo does not send data to an AI service.</div>
+    </section>
+
+    <section id="tab-data" class="hidden">
+      <div class="panel"><div class="eyebrow">Mode 01 + GM Mode 22</div><h2>All data</h2><p class="muted">Searchable simulated stream of the current app PID list. Values update from the same demo data source used by the Android app.</p>
+      <div class="toolbar"><input class="search" id="pidSearch" type="search" placeholder="Find a parameter or PID (e.g. MAF, oil, 22 60)"><button class="chip active" data-module="ALL">ALL</button><button class="chip" data-module="ECM">ECM</button><button class="chip" data-module="TCM">TCM</button><button class="chip" data-module="TCASE">T-CASE</button></div>
+      <div style="overflow:auto"><table><thead><tr><th>Parameter</th><th>PID</th><th>Module</th><th>Value</th><th>Range</th></tr></thead><tbody id="pidRows"></tbody></table></div></div>
+    </section>
+
+    <section id="tab-sessions" class="hidden">
+      <div class="panel strip"><div><div class="eyebrow">Telemetry recorder</div><h2>Sessions</h2><p class="muted">Record the simulated stream, capture freeze frames, and download a technician-style text report from this browser session.</p></div><div class="actions"><button class="btn warn" id="freezeBtn2">Freeze frame</button><button class="btn primary" id="recordBtn2">● Start recording</button></div></div>
+      <div class="panel"><h2>Saved demo sessions</h2><div id="sessionList"><div class="empty">No sessions yet. Start recording, then stop to save one here.</div></div></div>
+    </section>
+
+    <section id="tab-adapter" class="hidden">
+      <div class="panel"><div class="eyebrow">Adapter setup</div><h2>Demo stream is on</h2><p class="muted" style="line-height:1.6">This webpage is a preview only, so Bluetooth and Wi-Fi ELM327 connection controls are disabled here. The Android APK supports paired Classic Bluetooth SPP adapters and Wi-Fi TCP ELM327 adapters (default 192.168.0.10:35000), with AT initialization and an explicitly badged Demo mode.</p>
+      <div class="actions"><button class="btn" id="pauseBtn">Pause demo stream</button><a class="btn primary" href="https://github.com/flitrx/duramax-command/releases/tag/v1.0.4">Get the Android APK</a></div></div>
+      <div class="grid g2"><div class="metric"><div class="label"><span>Bluetooth ELM327</span><span>Android app</span></div><div class="value" style="font-size:30px">Classic SPP</div><div class="range">Paired adapter connection in the APK</div></div><div class="metric"><div class="label"><span>Wi-Fi ELM327</span><span>Android app</span></div><div class="value" style="font-size:30px">TCP</div><div class="range">Default 192.168.0.10:35000</div></div></div>
+    </section>
+  </div>
+  <footer>Duramax Command v1.0.4 web demo · Simulated values only — not live vehicle data and not a substitute for diagnosis. Free MIT open-source Android app. <a href="https://github.com/flitrx/duramax-command/releases/tag/v1.0.4">APK release</a> · <a href="https://github.com/flitrx/duramax-command">Source repository</a></footer>
+</main>
+</div>
+<script>
+const PIDS=[
+["010C","01 0C","Engine RPM","rpm","ECM",0,4000,0,3500],["010D","01 0D","Vehicle speed","mph","ECM",0,120,0,null],["0104","01 04","Engine load","%","ECM",0,100,0,null],["0105","01 05","Coolant temperature","°F","ECM",100,250,0,225],["015E","01 5E","Boost pressure","psi","ECM",0,35,1,32],["2219","22 19","EGT bank 1","°F","ECM",200,1400,0,1250],["0110","01 10","MAF air flow rate","g/s","ECM",0,450,1,null],["010B","01 0B","Manifold pressure (MAP)","psi","ECM",0,50,1,46],["2214","22 14","Engine oil pressure","psi","ECM",0,100,0,85],["015C","01 5C","Engine oil temperature","°F","ECM",100,260,0,245],["2221","22 21","Fuel rail pressure","psi","ECM",0,26000,0,25000],["2222","22 22","Desired rail pressure","psi","ECM",0,26000,0,null],["0123","01 23","FRP gauge (J1979)","psi","ECM",0,26000,0,null],["010F","01 0F","Intake air temperature","°F","ECM",0,160,0,140],["0133","01 33","Barometric pressure","psi","ECM",10,16,1,null],["0111","01 11","Accelerator pedal / TP","%","ECM",0,100,0,null],["0142","01 42","Control module voltage","V","ECM",10,16,1,15.2],["0146","01 46","Ambient air temperature","°F","ECM",-20,130,0,null],["221B","22 1B","VGT turbo vane position","%","ECM",0,100,0,null],["012C","01 2C","Commanded EGR","%","ECM",0,100,0,null],["2229","22 29","Main injection rate","mm³","ECM",0,120,1,null],["012F","01 2F","DPF soot load","%","ECM",0,100,0,85],["2234","22 34","DPF differential pressure","psi","ECM",0,5,1,3.5],["221A","22 1A","EGT bank 1 post-DPF","°F","ECM",200,1400,0,1250],["2235","22 35","DPF regen duty","%","ECM",0,100,0,null],
+["2201","22 01","Transmission fluid","°F","TCM",100,250,0,220],["2202","22 02","Actual gear","","TCM",0,6,0,null],["2203","22 03","Requested gear","","TCM",0,6,0,null],["2204","22 04","TCC slip speed","rpm","TCM",0,400,0,150],["2205","22 05","TCC lockup duty","%","TCM",0,100,0,null],["2240","22 40","Input shaft speed","rpm","TCM",0,4000,0,null],["2250","22 50","Output shaft speed","rpm","TCM",0,4000,0,null],["2251","22 51","Line pressure","psi","TCM",0,300,0,265],["2253","22 53","PCS pressure duty","%","TCM",0,100,0,null],
+["2260","22 60","Transfer case speed sensor","rpm","TCASE",0,4000,0,null],["2261","22 61","Front propshaft speed","rpm","TCASE",0,4000,0,null],["2262","22 62","Transfer case range","","TCASE",0,3,0,null],["2263","22 63","Shift motor encoder","°","TCASE",0,360,0,null]
+].map(a=>({id:a[0],display:a[1],label:a[2],unit:a[3],module:a[4],min:a[5],max:a[6],dec:a[7],warn:a[8]}));
+const BASE={"010C":1842,"010D":47,"0104":38,"0105":187,"015E":12.6,"2219":684,"0110":142.4,"010B":27.3,"2214":52,"015C":194,"2221":8412,"2222":8450,"0123":8405,"010F":86,"0133":14.5,"0111":24,"0142":14.1,"0146":72,"221B":64,"012C":18,"2229":28.5,"012F":34,"2234":0.8,"221A":620,"2235":0,"2201":173,"2202":5,"2203":5,"2204":14,"2205":92,"2240":1806,"2250":1101,"2251":168,"2253":42,"2260":1100,"2261":0,"2262":0,"2263":45};
+const WOBBLE={"010C":85,"010D":2,"0105":1,"015E":1.1,"0110":8.5,"2214":3,"2221":210,"2222":190,"2201":2,"2204":7,"2205":3,"2219":24,"2240":30,"2250":20,"2251":4,"2260":20};
+let tick=12,fault=false,paused=false,recording=false,frames=0,freezes=0,sessions=[],moduleFilter="ALL",values={},history=[];
+const $=id=>document.getElementById(id);
+function valuesAt(t){
+  const out={};
+  for(const [id,v] of Object.entries(BASE)){
+    const amp=WOBBLE[id]||0;
+    const div=["010C","2219","2240","2250","2260"].includes(id)?3:id==="010D"?4:id==="2204"?2:id==="0105"?8:["015E","0110"].includes(id)?2:id==="2201"?10:id==="2251"?3:6;
+    let raw=v+Math.sin(t/div)*amp;
+    if(fault){
+      if(id==="2204")raw=188+Math.abs(Math.sin(t))*32;
+      if(id==="2205")raw=18;
+      if(id==="2219")raw=1295+Math.sin(t)*20;
+      if(id==="2221")raw=4150;
+      if(id==="2222")raw=18500;
+      if(id==="012F")raw=89;
+    }
+    if(id==="2204")raw=Math.max(5,raw);
+    if(id==="2202"||id==="2203")raw=fault?5:6;
+    if(id==="2261")raw=0;
+    out[id]=raw;
+  }
+  return out;
+}
+function fmt(v,dec=0){return v==null||Number.isNaN(v)?"—":Number(v).toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:dec})}
+function pid(id){return PIDS.find(p=>p.id===id)}
+function isWarn(p,v){return p.warn!=null&&v>=p.warn}
+function metricHTML(id){
+  const p=pid(id),v=values[id],pct=Math.max(0,Math.min(100,(v-p.min)/(p.max-p.min)*100));
+  return `<div class="metric ${isWarn(p,v)?"warning":""}"><div class="label"><span>${p.label}</span><span>${p.display}</span></div><div class="value">${fmt(v,p.dec)}<span class="unit"> ${p.unit}</span></div><div class="range">${fmt(p.min,p.dec)}–${fmt(p.max,p.dec)} ${p.unit} · ${p.module}</div><div class="bar"><i style="width:${pct}%"></i></div></div>`;
+}
+function arc(id,value,max){const pct=Math.max(0,Math.min(1,value/max));$(id).style.strokeDashoffset=String(283*(1-pct))}
+function chart(){
+  const pts=key=>history.map((h,i)=>`${(i/(Math.max(1,history.length-1))*900).toFixed(1)},${(165-((h[key]-140)/90)*140).toFixed(1)}`).join(" ");
+  $("tempChart").innerHTML=`<line x1="0" y1="165" x2="900" y2="165" stroke="#1a2a36"/><line x1="0" y1="95" x2="900" y2="95" stroke="#14222c"/><line x1="0" y1="25" x2="900" y2="25" stroke="#14222c"/><polyline points="${pts("coolant")}" fill="none" stroke="#10d8eb" stroke-width="3"/><polyline points="${pts("trans")}" fill="none" stroke="#f3a72e" stroke-width="3"/>`;
+}
+function renderPids(){
+  const q=$("pidSearch").value.trim().toLowerCase();
+  const rows=PIDS.filter(p=>(moduleFilter==="ALL"||p.module===moduleFilter)&&(!q||p.label.toLowerCase().includes(q)||p.display.toLowerCase().includes(q)||p.id.toLowerCase().includes(q)));
+  $("pidRows").innerHTML=rows.map(p=>{const v=values[p.id];return `<tr><td><b>${p.label}</b>${isWarn(p,v)?' <span class="pill warn">Warning</span>':""}</td><td>${p.display}</td><td class="module">${p.module}</td><td class="valuecell">${fmt(v,p.dec)} ${p.unit}</td><td class="muted">${fmt(p.min,p.dec)}–${fmt(p.max,p.dec)} ${p.unit}</td></tr>`}).join("")||`<tr><td colspan="5" class="muted">No parameters match.</td></tr>`;
+}
+function render(){
+  values=valuesAt(tick);
+  const gear=Math.round(values["2202"]),slip=values["2204"],locked=slip<50||(values["2205"]>=75&&slip<80);
+  $("speedVal").textContent=fmt(values["010D"]);$("rpmVal").textContent=fmt(values["010C"]);arc("speedArc",values["010D"],120);arc("rpmArc",values["010C"],4000);
+  $("gearVal").textContent=gear;$("loadVal").textContent=fmt(values["0104"])+"%";$("loadBar").style.width=values["0104"]+"%";
+  for(const id of ["tccPill","transTccPill"]){$(id).textContent=locked?"TCC locked":"TCC unlocked";$(id).className="pill"+(locked?"":" warn")}
+  $("dashMetrics").innerHTML=["0105","2201","015E","2219"].map(metricHTML).join("");
+  $("transMetrics").innerHTML=["2201","2204","2205","2251","2253"].map(metricHTML).join("");
+  $("sootVal").textContent=fmt(values["012F"]);$("sootBar").style.width=values["012F"]+"%";$("sootCard").classList.toggle("warning",values["012F"]>=85);
+  $("tcaseSpeed").textContent=fmt(values["2260"]);$("inputShaft").textContent=fmt(values["2240"]);$("outputShaft").textContent=fmt(values["2250"]);
+  $("kvSlip").textContent=fmt(slip)+" RPM";$("kvDuty").textContent=fmt(values["2205"])+"%";$("kvPcs").textContent=fmt(values["2253"])+"%";
+  $("reqGear").textContent=Math.round(values["2203"])+"th";$("actGear").textContent=gear+"th";$("tcSpeed").textContent=fmt(values["2260"])+" rpm";
+  [...$("gearStrip").children].forEach((el,i)=>el.classList.toggle("on",el.textContent==="D"||el.textContent===String(gear)));
+  const warnings=PIDS.filter(p=>isWarn(p,values[p.id])).length;
+  $("healthVal").innerHTML=(fault?62:Math.max(88,98-warnings*2))+'<span class="unit"> / 100</span>';
+  $("healthPill").textContent=fault?"Fault scenario":"Healthy";$("healthPill").className="pill"+(fault?" bad":"");
+  $("healthNote").textContent=fault?"Demo DTCs active: P0087, P0741, C0327":"No active demo faults";
+  $("diagDot").className="dot"+(fault?" red":"");
+  chart();renderPids();
+  if(recording){frames++;$("recText").textContent=`RECORDING DEMO TELEMETRY · ${frames} frames`;$("freezeCount").textContent=`${freezes} freeze frame(s)`}
+}
+for(let i=-47;i<=12;i++){const v=valuesAt(i);history.push({coolant:v["0105"],trans:v["2201"]})}
+$("readiness").innerHTML=["Misfire","Fuel system","Components","EGR system","DPF","Boost pressure"].map(n=>`<div class="ready"><b>${n}</b><span>COMPLETE</span></div>`).join("");
+function showTab(name){
+  for(const s of ["dash","trans","diag","data","sessions","adapter"])$("tab-"+s).classList.toggle("hidden",s!==name);
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));
+  document.querySelector(".adapterbtn").classList.toggle("active",name==="adapter");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
+document.querySelectorAll("[data-module]").forEach(b=>b.addEventListener("click",()=>{moduleFilter=b.dataset.module;document.querySelectorAll("[data-module]").forEach(x=>x.classList.toggle("active",x===b));renderPids()}));
+$("pidSearch").addEventListener("input",renderPids);
+function setFault(on){
+  fault=on;$("faultBtn").textContent=on?"Clear demo fault scenario":"Simulate demo fault";$("clearBtn").disabled=!on;
+  $("dtcTitle").textContent=on?"3 DTCs found":"No DTCs found";$("dtcPill").textContent=on?"ECM 1 · TCM 1 · T-Case 1":"Scan complete";$("dtcPill").className="pill"+(on?" bad":"");
+  $("dtcList").innerHTML=on?[
+    ["P0087","Fuel rail pressure too low","ECM"],["P0741","Torque converter clutch stuck off","TCM"],["C0327","Transfer case encoder circuit","TCASE"]
+  ].map(d=>`<div class="dtc"><div><code>${d[0]}</code><p>${d[1]}</p></div><span class="pill bad">${d[2]}</span></div>`).join(""):`<div class="empty">Demo scan complete. Simulate a fault to preview ECM, TCM, and transfer-case codes.</div>`;
+  render();
+}
+$("faultBtn").addEventListener("click",()=>setFault(!fault));
+$("scanBtn").addEventListener("click",()=>{setFault(fault);$("dtcPill").textContent=fault?"Scan complete · 3 codes":"Scan complete · no codes"});
+$("clearBtn").addEventListener("click",()=>{if(confirm("Clear simulated DTCs? This only affects the web demo."))setFault(false)});
+function captureFreeze(){freezes++;$("freezeCount").textContent=`${freezes} freeze frame(s)`;if(!recording){$("recBar").style.display="flex";$("recText").textContent="FREEZE FRAME CAPTURED · demo snapshot"}}
+$("freezeBtn").addEventListener("click",captureFreeze);$("freezeBtn2").addEventListener("click",captureFreeze);
+function renderSessions(){
+  $("sessionList").innerHTML=sessions.length?sessions.map((s,i)=>`<div class="session"><div><b>Demo session ${i+1}</b><div class="muted small">${s.frames} frames · ${s.freezes} freeze frame(s) · ${s.fault?"fault scenario":"healthy stream"} · ${s.when}</div></div><button class="btn" onclick="downloadReport(${i})">Download report</button></div>`).join(""):`<div class="empty">No sessions yet. Start recording, then stop to save one here.</div>`;
+}
+function toggleRecord(){
+  recording=!recording;
+  if(recording){frames=0;freezes=0;$("recBar").style.display="flex"}
+  else{sessions.push({frames,freezes,fault,when:new Date().toLocaleString(),values:{...values}});renderSessions();$("recBar").style.display="none"}
+  $("recordBtn").textContent=recording?"■ STOP":"● REC";$("recordBtn").className="btn "+(recording?"danger":"primary");
+  $("recordBtn2").textContent=recording?"■ Stop recording":"● Start recording";$("recordBtn2").className="btn "+(recording?"danger":"primary");
+  $("recDot").classList.toggle("hidden",!recording);
+}
+$("recordBtn").addEventListener("click",toggleRecord);$("recordBtn2").addEventListener("click",toggleRecord);
+window.downloadReport=function(i){
+  const s=sessions[i];const lines=["Duramax Command — Web Demo Technician Report","Simulated data only; not live vehicle data.","",`Session: ${i+1}`,`Saved: ${s.when}`,`Frames: ${s.frames}`,`Freeze frames: ${s.freezes}`,`Fault scenario: ${s.fault?"yes":"no"}`,"","Final simulated values:"];
+  for(const p of PIDS)lines.push(`${p.display} ${p.label}: ${fmt(s.values[p.id],p.dec)} ${p.unit} (${p.module})`);
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/plain"}));a.download=`duramax-command-demo-session-${i+1}.txt`;a.click();URL.revokeObjectURL(a.href);
+};
+$("pauseBtn").addEventListener("click",()=>{paused=!paused;$("pauseBtn").textContent=paused?"Resume demo stream":"Pause demo stream"});
+render();
+setInterval(()=>{if(paused)return;tick++;const v=valuesAt(tick);history.push({coolant:v["0105"],trans:v["2201"]});history=history.slice(-60);render()},850);
+</script>
+</body>
 </html>
