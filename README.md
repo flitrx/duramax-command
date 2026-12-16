@@ -2,6 +2,10 @@
 
 Native Android OBD-II diagnostic scanner and live vehicle monitor for **2006–2010 GM 6.6L LMM Duramax** diesel trucks and the **Allison 1000** 6-speed automatic transmission, built with Kotlin, Jetpack Compose, and Material 3.
 
+**[▶ Try the web demo](https://flitrx.github.io/duramax-command/)** — browser preview mimicking the current v1.0.4 Android interface with simulated LMM/Allison data. No truck or ELM327 connection; real scanning requires the Android app.
+
+**[⬇ Download the Android APK (v1.0.4)](https://github.com/flitrx/duramax-command/releases/tag/v1.0.4)** — free, MIT-licensed. Sideload install; real ELM327 adapter testing/feedback welcome.
+
 ## Features
 
 - **Dashboard**: Real-time Vehicle Speed (0–120 MPH) and Engine Speed (0–4,000 RPM) arc gauges, active gear badge, torque converter clutch (TCC) lock & slip status, engine load bar, live Coolant / Trans Fluid / Boost / EGT Bank 1 metric cards, powertrain system health, and a 60-second dual temperature trend chart.
